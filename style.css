@@ -1,0 +1,976 @@
+:root{
+  --bg: #0b1220;
+  --panel: rgba(255,255,255,.06);
+  --panel2: rgba(255,255,255,.10);
+  --line: rgba(255,255,255,.12);
+  --text: rgba(255,255,255,.92);
+  --muted: rgba(255,255,255,.62);
+
+  --primary: #7c3aed;
+  --success:#22c55e;
+  --danger: #ef4444;
+
+  --shadow: 0 18px 40px rgba(0,0,0,.28);
+  --shadow2: 0 10px 24px rgba(0,0,0,.28);
+  --radius: 18px;
+  --radius2: 14px;
+
+  --tap: 44px;
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+
+html, body{
+  margin:0;
+  direction: rtl;
+  text-align: right;
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+  background:
+    radial-gradient(900px 500px at 10% 0%, rgba(124,58,237,.35), transparent 55%),
+    radial-gradient(900px 500px at 90% 10%, rgba(34,197,94,.25), transparent 60%),
+    var(--bg);
+}
+
+/* Safe area for iPhone */
+.safe{
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Layout */
+.app{
+  min-height:100%;
+  display:flex;
+  flex-direction:column;
+}
+
+.container{
+  width:100%;
+  max-width:1100px;
+  margin:0 auto;
+  padding: 16px;
+  flex:1;
+}
+
+/* Appbar */
+.appbar{
+  position: sticky;
+  top:0;
+  z-index: 40;
+  backdrop-filter: blur(12px);
+  background: rgba(11,18,32,.68);
+  border-bottom: 1px solid var(--line);
+}
+
+.appbar-inner{
+  max-width: 1100px;
+  margin:0 auto;
+  padding: 12px 14px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight: 900;
+  letter-spacing: .2px;
+  font-size: 16px;
+}
+
+.badge{
+  font-size:18x;
+  color: rgba(255, 255, 255, 1);
+  border:1px solid var(--line);
+  padding: 10x 10px;
+  border-radius:999px;
+  background: rgba(255,255,255,.06);
+}
+
+.spacer{ flex:1; }
+
+/* Cards */
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,.085), rgba(255,255,255,.05));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+
+.title{
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 900;
+  color: rgba(255,255,255,.96);
+}
+
+.sub{
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Forms */
+.grid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+label{
+  font-size: 12.5px;
+  font-weight: 700;
+  color: rgba(255,255,255,.78);
+}
+
+input{
+  width:100%;
+  padding: 12px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+  color: var(--text);
+  outline: none;
+  font-size: 15px;
+  min-height: var(--tap);
+}
+
+input::placeholder{ color: rgba(255,255,255,.42); }
+
+input:focus{
+  border-color: rgba(124,58,237,.62);
+  box-shadow: 0 0 0 4px rgba(124,58,237,.18);
+}
+
+input.invalid{
+  border-color: rgba(239,68,68,.7);
+  box-shadow: 0 0 0 4px rgba(239,68,68,.18);
+}
+
+/* Buttons */
+.row{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.btn{
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.07);
+  color: var(--text);
+  border-radius: 14px;
+  padding: 11px 14px;
+  font-size: 15px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height: var(--tap);
+  user-select:none;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 8px 18px rgba(0,0,0,.15);
+}
+
+.btn:hover{ background: rgba(255,255,255,.10); }
+.btn:disabled{ opacity:.55; cursor:not-allowed; box-shadow:none; }
+
+.btn-primary{
+  background: linear-gradient(135deg, rgba(124,58,237,.95), rgba(124,58,237,.62));
+  border-color: rgba(124,58,237,.35);
+}
+.btn-success{
+  background: linear-gradient(135deg, rgba(34,197,94,.90), rgba(34,197,94,.58));
+  border-color: rgba(34,197,94,.35);
+}
+.btn-danger{
+  background: linear-gradient(135deg, rgba(239,68,68,.95), rgba(239,68,68,.60));
+  border-color: rgba(239,68,68,.35);
+}
+.btn-ghost{
+  background: transparent;
+  box-shadow:none;
+}
+
+/* Pills */
+.pills{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.pill{
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+  border-radius:999px;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: rgba(255,255,255,.78);
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+
+/* Table */
+.tableWrap{
+  margin-top: 12px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: var(--radius2);
+  overflow:hidden;
+  background: rgba(255,255,255,.04);
+  box-shadow: var(--shadow2);
+}
+.tableScroll{
+  overflow:auto;
+  -webkit-overflow-scrolling: touch;
+}
+table{
+  width:100%;
+  border-collapse: collapse;
+  min-width: 860px;
+}
+thead th{
+  position: sticky;
+  top:0;
+  z-index: 5;
+  background: rgba(11,18,32,.92);
+  border-bottom: 1px solid rgba(255,255,255,.14);
+  padding: 12px 10px;
+  font-size: 13px;
+  color: rgba(255,255,255,.80);
+  text-align:center;
+  white-space: nowrap;
+}
+tbody td{
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  padding: 12px 10px;
+  font-size: 14px;
+  text-align:center;
+  white-space: nowrap;
+}
+tbody tr{ cursor:pointer; transition: background .15s ease; }
+tbody tr:hover{ background: rgba(255,255,255,.05); }
+.rowSelected{ background: rgba(124,58,237,.18) !important; }
+.center{ text-align:center; }
+
+.empty{
+  margin-top: 12px;
+  text-align:center;
+  color: rgba(255,255,255,.7);
+  padding: 16px;
+  border: 1px dashed rgba(255,255,255,.18);
+  border-radius: 14px;
+}
+
+/* Bottom Navigation */
+.bottomNav{
+  position: sticky;
+  bottom:0;
+  z-index: 50;
+  backdrop-filter: blur(12px);
+  background: rgba(11,18,32,.78);
+  border-top: 1px solid var(--line);
+}
+
+.bottomNav-inner{
+  max-width:1100px;
+  margin:0 auto;
+  padding: 10px 12px;
+  display:flex;
+  gap:10px;
+}
+
+.tab{
+  flex:1;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+  color: rgba(255,255,255,.88);
+  border-radius: 16px;
+  padding: 10px 12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height: 48px;
+  cursor:pointer;
+  box-shadow: 0 8px 20px rgba(0,0,0,.18);
+}
+
+.tab.active{
+  border-color: rgba(124,58,237,.55);
+  box-shadow: 0 0 0 4px rgba(124,58,237,.14), 0 10px 22px rgba(0,0,0,.22);
+}
+
+/* Toast */
+.toast{
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(92px + env(safe-area-inset-bottom));
+  background: rgba(0,0,0,.72);
+  color:#fff;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.14);
+  z-index: 100;
+  max-width: min(92vw, 520px);
+  box-shadow: 0 14px 30px rgba(0,0,0,.35);
+  opacity:0;
+  pointer-events:none;
+  transition: opacity .18s ease, transform .18s ease;
+}
+.toast.show{
+  opacity:1;
+  transform: translateX(-50%) translateY(-6px);
+}
+
+/* Modal */
+.modalOverlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.55);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index: 200;
+  padding: 16px;
+}
+.modalOverlay.show{ display:flex; }
+.modal{
+  width: min(92vw, 520px);
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(11,18,32,.92);
+  box-shadow: 0 20px 60px rgba(0,0,0,.55);
+  padding: 16px;
+}
+.modal h3{ margin: 0 0 8px; font-size: 18px; font-weight: 900; }
+.modal p{ margin: 0 0 14px; color: rgba(255,255,255,.72); line-height: 1.7; }
+
+/* ===== Mobile polish ===== */
+@media (max-width: 740px){
+  .container{ padding: 12px; }
+  .card{ padding: 14px; }
+  .grid{ grid-template-columns: 1fr; gap:10px; }
+  input{ padding: 11px 12px; }
+  .row{ gap: 8px; }
+
+  /* Sticky save bar (use .saveBar in HTML) */
+  .saveBar{
+    position: sticky;
+    bottom: calc(68px + env(safe-area-inset-bottom));
+    z-index: 60;
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,.14);
+    background: rgba(11,18,32,.72);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 14px 34px rgba(0,0,0,.35);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .saveBar .btn{ flex:1; }
+}
+
+/* ===== Toggle (for auto date) ===== */
+.switch{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  user-select:none;
+}
+
+.switch input{
+  position:absolute;
+  opacity:0;
+  width:1px;
+  height:1px;
+}
+
+.switch .track{
+  width: 52px;
+  height: 30px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.16);
+  position: relative;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.2);
+  transition: background .18s ease, border-color .18s ease;
+}
+
+.switch .thumb{
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  position:absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 3px; /* RTL */
+  background: rgba(255,255,255,.92);
+  box-shadow: 0 10px 18px rgba(0,0,0,.30);
+  transition: right .18s ease, background .18s ease;
+}
+
+.switch input:checked + .track{
+  background: rgba(124,58,237,.45);
+  border-color: rgba(124,58,237,.40);
+}
+.switch input:checked + .track .thumb{
+  right: 25px;
+  background: rgba(255,255,255,.98);
+}
+
+.switch .label{
+  font-size: 13px;
+  color: rgba(255,255,255,.78);
+  font-weight: 800;
+}
+
+/* ===== Pro sections / hero / actions ===== */
+.hero{
+  padding: 18px;
+  border-radius: 22px;
+  border: 1px solid rgba(255,255,255,.14);
+  background:
+    radial-gradient(650px 240px at 15% 0%, rgba(124,58,237,.35), transparent 60%),
+    radial-gradient(650px 240px at 90% 10%, rgba(34,197,94,.25), transparent 62%),
+    linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+  box-shadow: var(--shadow);
+}
+
+.heroTop{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.heroTitle{
+  margin:0;
+  font-size: 20px;
+  font-weight: 950;
+  letter-spacing: .2px;
+}
+
+.heroDesc{
+  margin: 6px 0 0;
+  color: rgba(255,255,255,.70);
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+.heroChips{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top: 10px;
+}
+
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+  color: rgba(255,255,255,.78);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.section{
+  margin-top: 14px;
+}
+
+.sectionHeader{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin: 6px 2px 10px;
+}
+
+.sectionTitle{
+  margin:0;
+  font-size: 14px;
+  font-weight: 900;
+  color: rgba(255,255,255,.86);
+}
+
+.sectionHint{
+  color: rgba(255,255,255,.58);
+  font-size: 12px;
+}
+
+.actionsGrid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.actionCard{
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+  padding: 14px;
+  box-shadow: var(--shadow2);
+  cursor:pointer;
+  transition: transform .15s ease, background .15s ease, border-color .15s ease;
+  min-height: 92px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.actionCard:hover{
+  transform: translateY(-2px);
+  background: rgba(255,255,255,.08);
+  border-color: rgba(124,58,237,.35);
+}
+
+.actionIcon{
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: rgba(124,58,237,.20);
+  border: 1px solid rgba(124,58,237,.25);
+  font-size: 20px;
+}
+
+.actionText{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+
+.actionTitle{
+  font-weight: 950;
+  font-size: 15px;
+  margin:0;
+}
+
+.actionSub{
+  margin:0;
+  font-size: 12.5px;
+  color: rgba(255,255,255,.62);
+  line-height: 1.6;
+}
+
+.kpis{
+  display:grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.kpi{
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+  padding: 12px;
+  box-shadow: var(--shadow2);
+}
+
+.kpiLabel{
+  font-size: 12px;
+  color: rgba(255,255,255,.62);
+  font-weight: 800;
+}
+
+.kpiValue{
+  margin-top: 6px;
+  font-size: 18px;
+  font-weight: 950;
+}
+
+.helpBox{
+  border-radius: 18px;
+  border: 1px dashed rgba(255,255,255,.18);
+  background: rgba(255,255,255,.04);
+  padding: 14px;
+  color: rgba(255,255,255,.72);
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+@media (max-width: 740px){
+  .actionsGrid{ grid-template-columns: 1fr; }
+  .kpis{ grid-template-columns: 1fr; }
+}
+
+select.select{
+  width:100%;
+  padding:12px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+  color: rgba(255,255,255,.92);
+  outline:none;
+  min-height: 44px;
+}
+select.select:focus{
+  border-color: rgba(124,58,237,.62);
+  box-shadow: 0 0 0 4px rgba(124,58,237,.18);
+}
+
+/* ===== Light Theme Overrides (paste at END of style.css) ===== */
+html[data-theme="light"], html[data-theme="light"] body{
+  background:
+    radial-gradient(900px 500px at 10% 0%, rgba(124,58,237,.18), transparent 55%),
+    radial-gradient(900px 500px at 90% 10%, rgba(34,197,94,.14), transparent 60%),
+    #f6f7fb;
+  color: rgba(17,24,39,.92);
+}
+
+/* Cards / panels */
+html[data-theme="light"] .card,
+html[data-theme="light"] .hero,
+html[data-theme="light"] .actionCard,
+html[data-theme="light"] .kpi,
+html[data-theme="light"] .helpBox,
+html[data-theme="light"] .pill,
+html[data-theme="light"] input{
+  background: rgba(0,0,0,.03) !important;
+  border-color: rgba(0,0,0,.10) !important;
+  box-shadow: 0 14px 34px rgba(0,0,0,.08) !important;
+}
+
+html[data-theme="light"] label,
+html[data-theme="light"] .sectionTitle,
+html[data-theme="light"] .heroTitle{
+  color: rgba(17,24,39,.88) !important;
+}
+
+html[data-theme="light"] .sub,
+html[data-theme="light"] .heroDesc,
+html[data-theme="light"] .sectionHint,
+html[data-theme="light"] .actionSub,
+html[data-theme="light"] .kpiLabel{
+  color: rgba(17,24,39,.62) !important;
+}
+
+/* Appbar + Bottom nav */
+html[data-theme="light"] .appbar{
+  background: rgba(255,255,255,.76) !important;
+  border-bottom-color: rgba(0,0,0,.10) !important;
+}
+
+html[data-theme="light"] .bottomNav{
+  background: rgba(255,255,255,.78) !important;
+  border-top-color: rgba(0,0,0,.10) !important;
+}
+
+html[data-theme="light"] .badge{
+  background: rgba(0,0,0,.04) !important;
+  border-color: rgba(0,0,0,.10) !important;
+  color: rgba(17,24,39,.70) !important;
+}
+
+/* Buttons */
+html[data-theme="light"] .btn{
+  background: rgba(0,0,0,.04) !important;
+  border-color: rgba(0,0,0,.10) !important;
+  color: rgba(17,24,39,.90) !important;
+}
+
+html[data-theme="light"] .btn-ghost{
+  background: transparent !important;
+}
+
+/* Table */
+html[data-theme="light"] .tableWrap{
+  background: rgba(0,0,0,.02) !important;
+  border-color: rgba(0,0,0,.10) !important;
+}
+
+html[data-theme="light"] thead th{
+  background: rgba(255,255,255,.92) !important;
+  border-bottom-color: rgba(0,0,0,.10) !important;
+  color: rgba(17,24,39,.75) !important;
+}
+
+html[data-theme="light"] tbody td{
+  border-bottom-color: rgba(0,0,0,.06) !important;
+  color: rgba(17,24,39,.88) !important;
+}
+
+html[data-theme="light"] .rowSelected{
+  background: rgba(124,58,237,.14) !important;
+}
+
+/* Toast */
+html[data-theme="light"] .toast{
+  background: rgba(0,0,0,.80) !important;
+}
+
+/* ===== Light Theme refined (paste at END of file) ===== */
+html[data-theme="light"], html[data-theme="light"] body {
+  background:
+    radial-gradient(900px 500px at 10% 0%, rgba(124,58,237,.08), transparent 55%),
+    radial-gradient(900px 500px at 90% 10%, rgba(34,197,94,.08), transparent 60%),
+    #f4f6fa !important;
+  color: #222 !important;
+}
+
+html[data-theme="light"] .card,
+html[data-theme="light"] .hero,
+html[data-theme="light"] .actionCard,
+html[data-theme="light"] .kpi,
+html[data-theme="light"] .helpBox,
+html[data-theme="light"] .pill,
+html[data-theme="light"] input,
+html[data-theme="light"] select{
+  background: #fff !important;
+  border-color: #e3e6ee !important;
+  color: #222 !important;
+  box-shadow: 0 6px 18px rgba(0,0,0,.06) !important;
+}
+
+html[data-theme="light"] label,
+html[data-theme="light"] .sectionTitle,
+html[data-theme="light"] .heroTitle,
+html[data-theme="light"] .brand{
+  color: #1a1a1a !important;
+}
+
+html[data-theme="light"] .heroDesc,
+html[data-theme="light"] .sub,
+html[data-theme="light"] .sectionHint,
+html[data-theme="light"] .actionSub,
+html[data-theme="light"] .kpiLabel{
+  color: #555 !important;
+}
+
+/* Appbar + Bottom nav */
+html[data-theme="light"] .appbar{
+  background: rgba(255,255,255,.92) !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  backdrop-filter: blur(10px);
+}
+
+html[data-theme="light"] .bottomNav{
+  background: rgba(255,255,255,.92) !important;
+  border-top: 1px solid #e5e7eb !important;
+  backdrop-filter: blur(10px);
+}
+
+html[data-theme="light"] .badge{
+  background: #f1f3f8 !important;
+  border-color: #e0e3ea !important;
+  color: #333 !important;
+}
+
+/* Buttons */
+html[data-theme="light"] .btn{
+  background: #f9fafc !important;
+  border-color: #e3e6ee !important;
+  color: #222 !important;
+}
+html[data-theme="light"] .btn:hover{
+  background: #eef1f7 !important;
+}
+html[data-theme="light"] .btn-primary{
+  background: linear-gradient(135deg,#7c3aed,#9d60f0) !important;
+  color:#fff !important;
+  border:none !important;
+}
+html[data-theme="light"] .btn-success{
+  background: linear-gradient(135deg,#22c55e,#4ade80) !important;
+  color:#fff !important;
+  border:none !important;
+}
+html[data-theme="light"] .btn-danger{
+  background: linear-gradient(135deg,#ef4444,#f87171) !important;
+  color:#fff !important;
+  border:none !important;
+}
+
+/* Table */
+html[data-theme="light"] .tableWrap{
+  background:#fff !important;
+  border-color:#e5e7eb !important;
+}
+html[data-theme="light"] thead th{
+  background:#f9fafc !important;
+  border-bottom-color:#e3e6ee !important;
+  color:#333 !important;
+}
+html[data-theme="light"] tbody td{
+  border-bottom-color:#f0f2f5 !important;
+  color:#222 !important;
+}
+html[data-theme="light"] .rowSelected{
+  background: rgba(124,58,237,.14) !important;
+}
+
+/* Toast */
+html[data-theme="light"] .toast{
+  background: rgba(20,20,20,.88) !important;
+  color:#fff !important;
+}
+
+/* اجعل زر الحفظ في أقصى اليسار داخل saveBar */
+.saveBar{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.saveBar .btn{
+  margin-inline-start: auto; /* يدفع الزر لأقصى اليسار في RTL */
+}
+
+/* ===========================
+   PRO POLISH LAYER (Append Only)
+   يحسّن الشكل بدون كسر التنسيق الحالي
+=========================== */
+
+/* 1) نعومة عامة + انتقالات محترمة */
+:root{
+  --ease: cubic-bezier(.2,.8,.2,1);
+}
+
+.card, .hero, .actionCard, .kpi, .helpBox, .pill, .btn, input, .tab, .tableWrap, .badge{
+  transition: transform .18s var(--ease),
+              box-shadow .18s var(--ease),
+              border-color .18s var(--ease),
+              background .18s var(--ease),
+              color .18s var(--ease),
+              opacity .18s var(--ease);
+}
+
+/* 2) تحسين التباين داخل الوضع الداكن بدون تغيير الهوية */
+body{
+  letter-spacing: .1px;
+}
+
+.hero{
+  border-radius: 24px;
+  border-color: rgba(255,255,255,.16);
+  background:
+    radial-gradient(900px 320px at 15% 0%, rgba(124,58,237,.30), transparent 60%),
+    radial-gradient(900px 320px at 92% 6%, rgba(34,197,94,.22), transparent 62%),
+    linear-gradient(180deg, rgba(255,255,255,.085), rgba(255,255,255,.04));
+}
+
+.card{
+  border-radius: 22px;
+  border-color: rgba(255,255,255,.16);
+  background: linear-gradient(180deg, rgba(255,255,255,.085), rgba(255,255,255,.045));
+}
+
+.card:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 20px 50px rgba(0,0,0,.30);
+}
+
+/* 3) العناوين تكون أوضح */
+.heroTitle, .title{
+  text-shadow: 0 10px 30px rgba(0,0,0,.22);
+}
+
+.heroDesc, .sub{
+  max-width: 64ch;
+}
+
+/* 4) تحسين الأزرار (حركة بسيطة + ضغط) */
+.btn{
+  border-radius: 16px;
+}
+.btn:hover{
+  transform: translateY(-1px);
+}
+.btn:active{
+  transform: translateY(0px) scale(.99);
+}
+.btn-primary, .btn-success, .btn-danger{
+  box-shadow: 0 14px 34px rgba(0,0,0,.22);
+}
+
+/* 5) تحسين الحقول */
+input, select{
+  border-color: rgba(255,255,255,.16);
+  background: rgba(255,255,255,.055);
+}
+input:focus, select:focus{
+  box-shadow: 0 0 0 5px rgba(124,58,237,.16);
+}
+
+/* 6) تحسين Action Cards (الاختصارات) */
+.actionCard{
+  border-radius: 20px;
+  border-color: rgba(255,255,255,.16);
+  background: rgba(255,255,255,.055);
+}
+.actionCard:hover{
+  transform: translateY(-2px);
+  border-color: rgba(124,58,237,.38);
+  box-shadow: 0 18px 44px rgba(0,0,0,.28);
+}
+.actionIcon{
+  box-shadow: 0 10px 26px rgba(0,0,0,.25);
+}
+
+/* 7) تحسين الشارات Chips */
+.chip{
+  border-color: rgba(255,255,255,.16);
+  background: rgba(255,255,255,.055);
+}
+
+/* 8) Bottom Nav أكثر “تطبيق” */
+.bottomNav{
+  border-top-color: rgba(255,255,255,.14);
+  box-shadow: 0 -16px 40px rgba(0,0,0,.22);
+}
+.tab{
+  border-radius: 18px;
+  background: rgba(255,255,255,.05);
+}
+.tab.active{
+  background: rgba(124,58,237,.12);
+}
+
+/* 9) الجدول: وضوح أعلى + صفوف أنعم */
+.tableWrap{
+  border-radius: 18px;
+}
+tbody tr:hover{
+  background: rgba(255,255,255,.045);
+}
+.rowSelected{
+  box-shadow: inset 0 0 0 1px rgba(124,58,237,.20);
+}
+
+/* 10) تحسين مظهر زر نهار/ليل */
+#themeToggle{
+  border-radius: 999px;
+  padding-inline: 12px;
+  border-color: rgba(255,255,255,.18);
+}
+
+/* 11) تحسين عام للجوال */
+@media (max-width: 740px){
+  .hero{ padding: 16px; }
+  .card{ padding: 14px; }
+  .btn{ width: auto; }
+}
+
+/* 12) احترام تقليل الحركة */
+@media (prefers-reduced-motion: reduce){
+  *{ transition: none !important; }
+}

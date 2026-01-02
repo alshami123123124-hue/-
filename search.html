@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>الاستعلام</title>
+  <link rel="stylesheet" href="style.css?v=99">
+
+  <!-- (اختياري) لتصدير XLSX محلياً -->
+  <!-- <script defer src="xlsx.full.min.js"></script> -->
+<script defer src="xlsx.full.min.js"></script>
+
+  <script defer src="db.js?v=99"></script>
+  <script defer src="export.js?v=99"></script>
+  <script defer src="app.js?v=99"></script>
+</head>
+<body>
+  <div class="app safe">
+    <header class="appbar">
+      <div class="appbar-inner">
+        <div class="brand">🔎 الاستعلام</div>
+        <span class="badge" id="dbStatusSearch">جاري التحضير…</span>
+        <div class="spacer"></div>
+        <button class="btn btn-ghost" onclick="location.href='index.html'">⬅ رجوع</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="hero">
+        <h1 class="heroTitle">استعلام البيانات</h1>
+        <p class="heroDesc">اختر تاريخ من/إلى، ويمكن فلترة الاسم و(من/إلى)، ثم عرض النتائج وتصدير Excel أو حذف المحدد.</p>
+      </div>
+
+      <div class="section">
+        <div class="card">
+          <div class="sectionHeader">
+            <h3 class="sectionTitle">الفلاتر</h3>
+            <span class="sectionHint">تاريخ + الاسم + من/إلى</span>
+          </div>
+
+          <div class="grid">
+            <div class="field">
+              <label>من تاريخ</label>
+              <input id="fromDate" type="date">
+            </div>
+
+            <div class="field">
+              <label>إلى تاريخ</label>
+              <input id="toDate" type="date">
+            </div>
+
+            <div class="field">
+              <label>من (اختياري)</label>
+              <input id="fromPlaceFilter" placeholder="فلتر حسب (من)" onkeydown="if(event.key==='Enter') runSearch()">
+            </div>
+
+            <div class="field">
+              <label>إلى (اختياري)</label>
+              <input id="toPlaceFilter" placeholder="فلتر حسب (إلى)" onkeydown="if(event.key==='Enter') runSearch()">
+            </div>
+          </div>
+             <div class="field">
+              <label>بحث بالاسم (اختياري)</label>
+              <input id="nameFilter" placeholder="اكتب الاسم أو جزء منه" onkeydown="if(event.key==='Enter') runSearch()">
+            </div>
+
+          <div class="row">
+            <button class="btn btn-primary" id="searchBtn" onclick="runSearch()">📄 عرض النتائج</button>
+            <button class="btn" onclick="exportCurrent()">📤 تصدير Excel</button>
+
+            <div class="spacer"></div>
+
+            <div class="pills">
+              <span class="pill">المحدد: <b id="selectedCount">0</b></span>
+              <button class="btn btn-danger" id="deleteSelectedBtn" onclick="deleteSelected()" disabled>🗑 حذف المحدد</button>
+            </div>
+          </div>
+
+          <div id="results"></div>
+
+          <div class="row">
+            <button class="btn" onclick="prevPage()">⬅ السابق</button>
+            <button class="btn" onclick="nextPage()">التالي ➡</button>
+          </div>
+        </div>
+
+        <div id="toast" class="toast"></div>
+
+        <div id="modalOverlay" class="modalOverlay">
+          <div class="modal">
+            <h3 id="modalTitle">تأكيد</h3>
+            <p id="modalText">هل أنت متأكد؟</p>
+            <div class="row">
+              <button class="btn btn-danger" id="modalYes">نعم</button>
+              <button class="btn" id="modalNo">إلغاء</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <nav class="bottomNav">
+      <div class="bottomNav-inner">
+        <button class="tab" onclick="location.href='index.html'">🏠 الرئيسية</button>
+        <button class="tab" onclick="location.href='add.html'">➕ إضافة</button>
+        <button class="tab active" onclick="location.href='search.html'">🔎 استعلام</button>
+      </div>
+    </nav>
+  </div>
+</body>
+</html>

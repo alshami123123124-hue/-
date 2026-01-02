@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>إدارة الوسائل</title>
+  <link rel="stylesheet" href="style.css?v=99">
+  <script defer src="app.js?v=200"></script>
+
+</head>
+
+  <div class="app safe">
+    <header class="appbar">
+      <div class="appbar-inner">
+        <div class="brand">🚚 إدارة الوسائل</div>
+        <div class="spacer"></div>
+        <body> <button class="btn" id="themeToggle" type="button">☀️ نهار</button>
+
+        <span class="badge">إعداد المهندس/شعيب الشامي</span>
+      </div>
+     
+    </header>
+
+    <main class="container">
+      <div class="hero">
+        <div class="heroTop">
+          <div>
+            <h1 class="heroTitle">الصفحة الرئيسية</h1>
+            <div class="heroChips">
+              <span class="chip">🔒 خصوصية كاملة</span>
+              <span class="chip">⚡ سريع</span>
+              <span class="chip">🧾 تصدير Excel</span>
+            </div>
+          </div>
+          <div class="spacer"></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="sectionHeader">
+          <h3 class="sectionTitle">>ابدأ بسرعة</h3>
+        </div>
+
+        <div class="actionsGrid">
+          <div class="actionCard" onclick="location.href='add.html'">
+            <div class="actionText">
+              <p class="actionTitle">إضافة بيانات</p>
+              <p class="actionSub">تسجيل اسم/من/إلى/وسيلة/حمولة/كمية/تاريخ</p>
+            </div>
+            <div class="actionIcon">➕</div>
+          </div>
+
+          <div class="actionCard" onclick="location.href='search.html'">
+            <div class="actionText">
+              <p class="actionTitle">استعلام وتصدير</p>
+              <p class="actionSub">فلترة بالتاريخ + الاسم ثم تصدير Excel</p>
+            </div>
+            <div class="actionIcon">🔎</div>
+          </div>
+        </div>
+      </div>
+
+      
+      
+    </main>
+
+    <nav class="bottomNav">
+      <div class="bottomNav-inner">
+        <button class="tab active" onclick="location.href='index.html'">🏠 الرئيسية</button>
+        <button class="tab" onclick="location.href='add.html'">➕ إضافة</button>
+        <button class="tab" onclick="location.href='search.html'">🔎 استعلام</button>
+      </div>
+    </nav>
+  </div>
+</body>
+</html>

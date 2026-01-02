@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>الإضافة</title>
+  <link rel="stylesheet" href="style.css?v=99">
+
+  <script defer src="db.js?v=99"></script>
+  <script defer src="app.js?v=99"></script>
+</head>
+<body>
+  <div class="app safe">
+    <header class="appbar">
+      <div class="appbar-inner">
+        <div class="brand">➕ الإضافة</div>
+        <span class="badge" id="dbStatusAdd">جاري التحضير…</span>
+        <div class="spacer"></div>
+        <button class="btn btn-ghost" onclick="location.href='index.html'">⬅ رجوع</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="hero">
+        <h1 class="heroTitle">إضافة بيانات جديدة</h1>
+
+      </div>
+
+      <div class="section">
+        <div class="card">
+          <div class="sectionHeader">
+            <h3 class="sectionTitle">البيانات</h3>
+          </div>
+
+          <div class="grid">
+            <div class="field">
+              <label>الاسم</label>
+              <input id="personName" placeholder="اكتب الاسم">
+            </div>
+
+            <div class="field">
+              <label>الوسيلة</label>
+            <input id="vehicle" list="vehiclesList" placeholder="اختر أو اكتب الوسيلة...">
+
+        <datalist id="vehiclesList">
+        <option value="دينه"></option>
+        <option value="طقم"></option>
+        <option value="قاطرة"></option>
+        <option value="مجنونة"></option>
+        <option value="كماز"></option>
+        <option value="باص"></option>
+     </datalist>
+
+            </div>
+
+            <div class="field">
+              <label>من</label>
+              <input id="fromPlace">
+            </div>
+
+            <div class="field">
+              <label>إلى</label>
+              <input id="toPlace">
+            </div>
+
+            <div class="field">
+              <label>الحمول</label>
+              <input id="load" inputmode="numeric">
+            </div>
+
+            <div class="field">
+              <label>الكمية</label>
+              <input id="qty" type="number" inputmode="numeric">
+            </div>
+
+            <div class="field">
+              <label>التاريخ</label>
+              <input id="date" type="date">
+            </div>
+          </div>
+
+          <!-- شريط حفظ احترافي (ثابت على الجوال) -->
+          <div class="saveBar">
+            <label class="switch">
+              <input type="checkbox" id="autoDate" checked>
+              <span class="track"><span class="thumb"></span></span>
+              <span class="label">التاريخ تلقائي</span>
+            </label>
+
+            <button class="btn btn-primary" id="saveBtn" onclick="saveData()">💾 حفظ</button>
+          </div>
+        </div>
+
+        <div id="toast" class="toast"></div>
+      </div>
+    </main>
+
+    <nav class="bottomNav">
+      <div class="bottomNav-inner">
+        <button class="tab" onclick="location.href='index.html'">🏠 الرئيسية</button>
+        <button class="tab active" onclick="location.href='add.html'">➕ إضافة</button>
+        <button class="tab" onclick="location.href='search.html'">🔎 استعلام</button>
+      </div>
+    </nav>
+  </div>
+</body>
+</html>
